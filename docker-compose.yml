@@ -1,0 +1,54 @@
+services:
+  node1:
+    build: .
+    container_name: node1
+    environment:
+      - NODE_ID=1
+      - NODE_HOST=node1
+      - PEERS=node2:8001,node3:8002,node4:8003,node5:8004
+    networks:
+      - raftnet
+
+  node2:
+    build: .
+    container_name: node2
+    environment:
+      - NODE_ID=2
+      - NODE_HOST=node2
+      - PEERS=node1:8000,node3:8002,node4:8003,node5:8004
+    networks:
+      - raftnet
+
+  node3:
+    build: .
+    container_name: node3
+    environment:
+      - NODE_ID=3
+      - NODE_HOST=node3
+      - PEERS=node1:8000,node2:8001,node4:8003,node5:8004
+    networks:
+      - raftnet
+
+  node4:
+    build: .
+    container_name: node4
+    environment:
+      - NODE_ID=4
+      - NODE_HOST=node4
+      - PEERS=node1:8000,node2:8001,node3:8002,node5:8004
+    networks:
+      - raftnet
+
+  node5:
+    build: .
+    container_name: node5
+    environment:
+      - NODE_ID=5
+      - NODE_HOST=node5
+      - PEERS=node1:8000,node2:8001,node3:8002,node4:8003
+    networks:
+      - raftnet
+
+networks:
+  raftnet:
+    driver: bridge
